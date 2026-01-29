@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <title>Generateurs Eldritch</title>
+</head>
+<body>
+    <style>
+    .conteneur-global {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(325px, 1fr));
+        gap: 20px;
+        width: 100%;
+    }
+
+    .cellules {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-family: sans-serif;
+    }
+    </style>
+
+    <div class="conteneur-global">
+<!--===============================================================================-->
+<!--                               -- TROUVAILLES --                               -->
+<!--===============================================================================-->
+        <div class="cellules">
+            <h1 style="margin: 0; text-align: center;">
+                Trouvailles
+            </h1>
+
+            <input type="number" id="jetTrouvailles" placeholder="Jet de Chance" min="1" max="30" style="padding: 6px;">
+
+            <input type="number" id="niveauTrouvailles" placeholder="Niveau du Joueur" min="1" max="20" style="padding: 6px;">
+
+            <div id="typesTrouvailles" style="display: flex; flex-direction: column; gap: 6px;">
+                <strong>Choisir 4 types :</strong>
+            </div>
+
+            <button onclick="genererTrouvailles()" style="padding: 8px; cursor: pointer;">
+                Générer les Trouvailles
+            </button>
+
+            <pre id="resultatTrouvailles" style="min-height: 230px; padding: 10px; background: #f9f9f9; border: 1px solid #ccc; border-radius: 5px; white-space: pre-line;">
+            </pre>
+        </div>
+
+        <script>
+            const trouvailles = {
+                typeArgent: {
+                    label: "Kreos",
+                    functionType : creerArgent
+                },
+                typeMateriaux: {
+                    label: "Matériaux",
+                    functionType : creerMateriaux,
+                    objets: [
+                        "Feuille",
+                        "Fleurs",
+                        "Sève",
+                        "Fruit",
+                        "Légume",
+                        "Féculent",
+                        "Fibre",
+                        "Écorce",
+                        "Bois",
+                        "Poudre de roche",
+                        "Roche volcanique",
+                        "Pierre précieuse",
+                        "Rocaille",
+                        "Métal simple",
+                        "Métal précieux",
+                        "Arête",
+                        "Huile",
+                        "Écaille",
+                        "Poisson blanc",
+                        "Poisson salmonidé",
+                        "Poisson carnassier",
+                        "Viande blanche",
+                        "Viande rouge",
+                        "Viande noire",
+                        "Cuire",
+                        "Os",
+                        "Griffes"
+                    ]
+                },
+                typeConsommables: {
+                    label: "Consommables",
+                    functionType : creerGenerique,
+                    objets: [
+                        "consommable1",
+                        "consommable2",
+                        "consommable3",
+                        "consommable4",
+                        "consommable5"
+                    ]
+                },
+                typeArmes: {
+                    label: "Armes",
+                    functionType : creerGenerique,
+                    objets: [
+                        "arme1",
+                        "arme2",
+                        "arme3",
+                        "arme4",
+                        "arme5"
+                    ]
+                },
+                typeArmures: {
+                    label: "Armures",
+                    functionType : creerGenerique,
+                    objets: [
+                        "armure1",
+                        "armure2",
+                        "armure3",
+                        "armure4",
+                        "armure5"
+                    ]
+                },
+                typeAccessoires: {
+                    label: "Accessoires",
+                    functionType : creerGenerique,
+                    objets: [
+                        "accessoire1",
+                        "accessoire2",
+                        "accessoire3",
+                        "accessoire4",
+                        "accessoire5"
+                    ]
+                },
+                typeRecettes: {
+                    label: "Recettes",
+                    functionType : creerGenerique,
+                    objets: [
+                        "recette1",
+                        "recette2",
+                        "recette3",
+                        "recette4",
+                        "recette5"
+                    ]
+                },
+                typeManuscrits: {
+                    label: "Manuscrits",
+                    functionType : creerGenerique,
+                    objets: [
+                        "manuscrit1",
+                        "manuscrit2",
+                        "manuscrit3",
+                        "manuscrit4",
+                        "manuscrit5"
+                    ]
+                }
+            }
+
+            const textsTrouvailles = {
+                noValue: "Merci d'inscrire un jet de Chance, le niveau du joueur et de choisir au moin 1 type",
+                aucuneTrouvailles : "Aucun objet trouvé"
+            }
+
+            for (let key in trouvailles) {
+                const checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.value = key;
+                const label = document.createElement("label");
+                label.appendChild(checkbox);
+                label.append(trouvailles[key].label);
+                document.getElementById("typesTrouvailles").appendChild(label);
+            }
+
+            const resultatTrouvailles = document.getElementById("resultatTrouvailles");
+            const tableauCheckboxes = [...document.querySelectorAll('#typesTrouvailles input[type="checkbox"]')];
+            let jetTrouvailles;
+            let niveauTrouvailles;
+
+            function genererTrouvailles()
+            {
+                jetTrouvailles = Number(document.getElementById("jetTrouvailles").value);
+                niveauTrouvailles = Number(document.getElementById("niveauTrouvailles").value);
+                resultatTrouvailles.textContent = "";
+
+                if (!jetTrouvailles || !niveauTrouvailles || !tableauCheckboxes.some(cb => cb.checked))
+                    return resultatTrouvailles.textContent = textsTrouvailles.noValue;;
+
+                const tableauCochees = tableauCheckboxes.filter(cb => cb.checked);
+                const randomlySelectedType = trouvailles[tableauCochees[Math.floor(Math.random() * tableauCochees.length)].value];
+                
+                resultatTrouvailles.textContent = randomlySelectedType.label + "\n";
+                randomlySelectedType.functionType();
+            }
+
+            let nombreTrouvailles = 0;
+
+            function creerGenerique()
+            {
+                const seuilsJet = [8,14,20];
+                seuilsJet.forEach(seuil => {
+                    if (jetTrouvailles >= seuil)
+                        nombreTrouvailles += 1;
+                });
+
+                if (niveauTrouvailles >= 11)
+                    nombreTrouvailles += 1;
+
+                if (!nombreTrouvailles)
+                    return resultatTrouvailles.textContent = textsTrouvailles.aucuneTrouvailles;
+
+                while(nombreTrouvailles > 0)
+                {
+                    resultatTrouvailles.textContent += "- " + this.objets[Math.floor(Math.random() * this.objets.length)] + "\n";
+                    nombreTrouvailles += -1
+                }
+            }
+
+            function creerArgent()
+            {
+                resultatTrouvailles.textContent += jetTrouvailles + niveauTrouvailles;
+            }
+
+            function creerMateriaux()
+            {
+                const seuilsJet = [8, 14, 20];
+                seuilsJet.forEach(seuil => {
+                    if (jetTrouvailles >= seuil)
+                        nombreTrouvailles += 1;
+                });
+
+                const seuilsNiveau = [6, 11, 15];
+                seuilsNiveau.forEach(seuil => {
+                    if (niveauTrouvailles >= seuil)
+                        nombreTrouvailles += 1;
+                });
+
+                if (!nombreTrouvailles)
+                    return resultatTrouvailles.textContent = textsTrouvailles.aucuneTrouvailles;
+
+                resultatTrouvailles.textContent += "- " + nombreTrouvailles + "x " + this.objets[Math.floor(Math.random() * this.objets.length)] + "\n";
+                
+            }
+        </script>
+
+
+
+<!--===============================================================================-->
+<!--                                 -- VOYAGES --                                 -->
+<!--===============================================================================-->
+        <div class="cellules">
+            <h1 style="margin: 0; text-align: center;">
+                Voyage
+            </h1>
+
+            <input type="number" id="jetVoyage" placeholder="Jet de Cartographie" min="1" max="30" style="padding: 6px;">
+
+            <select id="typeVoyage" style="padding: 6px;">
+                <option value="">
+                    -- Choisir un écosystème --
+                </option>
+            </select>
+
+            <button onclick="genererVoyage()" style="padding: 8px; cursor: pointer;">
+                Générer le voyage
+            </button>
+
+            <pre id="resultatVoyage" style="min-height: 230px; padding: 10px; background: #f9f9f9; border: 1px solid #ccc; border-radius: 5px; white-space: pre-line;">
+            </pre>
+        </div>
+
+        <script>
+            const milieux = {
+                milieuFroid: {
+                    label: "Milieu Froid",
+                    events: [
+                        "Étendue de glace",
+                        "Fleuve",
+                        "Falaise / Gorges",
+                        "Col / Haute montagne",
+                        "Crevasses",
+                        "Fjords",
+                        "Village",
+                        "Fortifications",
+                        "Ruines",
+                        "Territoire revendiqué"
+                    ]
+                },
+                milieuTempere: {
+                    label: "Milieu Tempéré",
+                    events: [
+                        "Plaines",
+                        "Fleuve",
+                        "Falaise / Gorges",
+                        "Lac",
+                        "Marais",
+                        "Forêt dense",
+                        "Village",
+                        "Fortifications",
+                        "Ruines",
+                        "Territoire revendiqué"
+                    ]
+                },
+                milieuAride: {
+                    label: "Milieu Aride",
+                    events: [
+                        "Plaines",
+                        "Oasis",
+                        "Falaise",
+                        "Canyon",
+                        "Dunes",
+                        "Zone volcanique",
+                        "Village",
+                        "Fortifications",
+                        "Ruines",
+                        "Territoire revendiqué"
+                    ]
+                },
+                milieuAquatique: {
+                    label: "Milieu Aquatique",
+                    events: [
+                        "Côte",
+                        "Île",
+                        "Haut fond / Récifs",
+                        "Marais / Eaux sombres",
+                        "Iceberg",
+                        "Volcan",
+                        "Port",
+                        "Fortifications / Phare",
+                        "Ruines",
+                        "Territoire revendiqué"
+                    ]
+                }
+            };
+            
+            const milieuInexplorés = [
+                "Glissement de terrain / Tremblement de terre",
+                "Tempête violente (sable / blizzard / tornades)",
+                "Bandits",
+                "Bête sauvage",
+                "Marchand / Caravane",
+                "Réfugiés",
+                "Cadavres",
+                "Campement inconnu / Maison isolée",
+                "Entrée de grotte",
+                "Ruines inconnues"
+            ];
+
+            const textsVoyage = {
+                noValue: "Merci d'inscrire un jet de Cartographie et de choisir un Ecosysteme",
+                noPrevision: "Aucune prévision possible",
+                prevision: "PREVISION",
+            }
+
+            for (let key in milieux) {
+                const option = document.createElement("option");
+                option.value = key;
+                option.textContent = milieux[key].label;
+                document.getElementById("typeVoyage").appendChild(option);
+            }
+
+            const resultatVoyage = document.getElementById("resultatVoyage");
+            let jetVoyage;
+
+            function genererVoyage()
+            {
+                jetVoyage = Number(document.getElementById("jetVoyage").value);
+                resultatVoyage.textContent = "";
+
+                if (!jetVoyage || !document.getElementById("typeVoyage").value)
+                    return resultatVoyage.textContent = textsVoyage.noValue;
+
+                if (jetVoyage <= 7)
+                    return resultatVoyage.textContent = textsVoyage.noPrevision;
+
+                const seuilsJet = [8, 14, 20];
+                let previsionNumber = 1;
+                seuilsJet.forEach(seuil => {
+                    if(jetVoyage >= seuil)
+                    {
+                        resultatVoyage.textContent += "\n" + textsVoyage.prevision + " " + previsionNumber + " :\n";
+                        previsionNumber += 1;
+                        creerEvenements();
+                    }
+                });
+            }
+
+            function creerEvenements()
+            {
+                let evenementAleatoire;
+                let iteration = Math.floor(Math.random() * 3);
+                for (let i = 0; i <= iteration; i++) {
+                    if (Math.floor(Math.random() * 4) != 0)
+                    {
+                        const tableauEvenements = milieux[document.getElementById("typeVoyage").value].events;
+                        evenementAleatoire = Math.floor(Math.random() * tableauEvenements.length)
+                        resultatVoyage.textContent += "- " + tableauEvenements[evenementAleatoire] + "\n";
+                    }
+                    else
+                    {
+                        evenementAleatoire = Math.floor(Math.random() * milieuInexplorés.length)
+                        resultatVoyage.textContent += "~ " + milieuInexplorés[evenementAleatoire] + "\n";
+                    }
+                }
+            }
+        </script>
+
+
+
+<!--===============================================================================-->
+<!--                                 -- Récolte --                                 -->
+<!--===============================================================================-->
+        <div class="cellules">
+            <h1 style="margin: 0; text-align: center;">
+                Récolte
+            </h1>
+
+            <input type="number" id="jetRecolte" placeholder="Jet de récolte" min="1" max="30" style="padding: 6px;">
+
+            <select id="typeRecolte" style="padding: 6px;">
+                <option value="">
+                    -- Choisir un type de récolte --
+                </option>
+            </select>
+
+            <select id="typeArtisanat" style="padding: 6px;">
+                <option value="">
+                    -- Choisir un type d'artisanat --
+                </option>
+            </select>
+
+            <button onclick="genererRecolte()" style="padding: 8px; cursor: pointer;">
+                Générer la récolte
+            </button>
+
+            <pre id="resultatRecolte" style="min-height: 230px; padding: 10px; background: #f9f9f9; border: 1px solid #ccc; border-radius: 5px; white-space: pre-line;">
+            </pre>
+        </div>
+
+        <script>
+            const recolte = {
+                botanique: {
+                    label: "Botanique",
+                    artisanats: {
+                        cuisine: {
+                            label: "Cuisine",
+                            materiaux: [
+                                "Fruit",
+                                "Légume",
+                                "Féculent"
+                            ]
+                        },
+                        alchimie: {
+                            label: "Alchimie",
+                            materiaux: [
+                                "Feuille",
+                                "Fleur",
+                                "Sève"
+                            ]
+                        },
+                        fabrication: {
+                            label: "Fabrication",
+                            materiaux: [
+                                "Fibre",
+                                "Ecorce",
+                                "Bois"
+                            ]
+                        },
+                    },
+                },
+                geologie: {
+                    label: "Géologie",
+                    artisanats: {
+                        alchimie: {
+                            label: "Alchimie",
+                            materiaux: [
+                                "Poudre de roche",
+                                "Roche volcanique",
+                                "Pierre précieuse"
+                            ]
+                        },
+                        fabrication: {
+                            label: "Fabrication",
+                            materiaux: [
+                                "Rocaille",
+                                "Métal simple",
+                                "Métal précieux"
+                            ]
+                        },
+                    },
+                },
+                chasse: {
+                    label: "Chasse",
+                    artisanats: {
+                        cuisine: {
+                            label: "Cuisine",
+                            materiaux: [
+                                "Viande blanche",
+                                "Viande rouge",
+                                "Viande noir"
+                            ]
+                        },
+                        fabrication: {
+                            label: "Fabrication",
+                            materiaux: [
+                                "Cuire (peau animal)",
+                                "Os (os animal)",
+                                "Griffe"
+                            ]
+                        },
+                    },
+                },
+                peche: {
+                    label: "Pêche",
+                    artisanats: {
+                        cuisine: {
+                            label: "Cuisine",
+                            materiaux: [
+                                "Poisson blanc",
+                                "Poisson salmonide",
+                                "Poisson carnassier"
+                            ]
+                        },
+                        alchimie: {
+                            label: "Alchimie",
+                            materiaux: [
+                                "Arête",
+                                "Huile (de poisson)",
+                                "Ecaille (de poisson)"
+                            ]
+                        },
+                    },
+                },
+            }
+
+            const textsRecolte = {
+                noValue: "Merci d'inscrire un jet de récolte, de choisir un type de récolte et de choisir un type d'artisanat",
+                aucuneRecolte : "Aucun ingrédient trouvé"
+            }
+
+            for (let key in recolte) {
+                const option = document.createElement("option");
+                option.value = key;
+                option.textContent = recolte[key].label;
+                document.getElementById("typeRecolte").appendChild(option);
+            }
+
+            document.getElementById("typeRecolte").addEventListener("change", () => {
+                document.getElementById("typeArtisanat").innerHTML = '<option value="">-- Choisir un type d\'artisanat --</option>';
+
+                if(!document.getElementById("typeRecolte").value)
+                    return;
+
+                const tableauArtisanats = recolte[document.getElementById("typeRecolte").value].artisanats;
+                for (let key2 in tableauArtisanats)
+                {
+                    const option2 = document.createElement("option");
+                    option2.value = key2;
+                    option2.textContent = tableauArtisanats[key2].label;
+                    document.getElementById("typeArtisanat").appendChild(option2);
+                }
+            });
+
+            const resultatRecolte = document.getElementById("resultatRecolte");
+            let jetRecolte;
+
+            function genererRecolte()
+            {
+                jetRecolte = Number(document.getElementById("jetRecolte").value);
+                resultatRecolte.textContent = "";
+
+                if (!jetRecolte || !document.getElementById("typeRecolte").value || !document.getElementById("typeArtisanat").value )
+                    return resultatRecolte.textContent = textsRecolte.noValue;;
+
+                if(jetRecolte <= 7)
+                    return resultatRecolte.textContent = textsRecolte.aucuneRecolte;;
+
+                const tableauMateriaux = recolte[document.getElementById("typeRecolte").value].artisanats[document.getElementById("typeArtisanat").value].materiaux;
+
+                if(jetRecolte >= 20)
+                    return resultatRecolte.textContent += "- 2x " + tableauMateriaux[0] + "\n" +
+                                                   "- 2x " + tableauMateriaux[1] + "\n" +
+                                                   "- 2x " + tableauMateriaux[2];
+
+                const seuilsJet = [8, 12, 16];
+                seuilsJet.forEach((seuil, index) => {
+                    if (jetRecolte >= seuil)
+                        resultatRecolte.textContent += "- " + tableauMateriaux[index] + "\n";
+                });
+            }
+        </script>
+
+
+
+<!--===============================================================================-->
+<!--                            -- Gain d'Experience --                            -->
+<!--===============================================================================-->
+        <div class="cellules">
+            <h1 style="margin: 0; text-align: center;">
+                Gain d'Experience
+            </h1>
+
+            <input type="number" id="jetExperience" placeholder="Jet de Chance" min="1" max="30" style="padding: 6px;">
+
+            <input type="number" id="niveauExperience" placeholder="Niveau du Joueur" min="1" max="20" style="padding: 6px;">
+
+            <input type="number" id="reussitesExperience" placeholder="Nombre de réussites" min="0" style="padding: 6px;">
+
+            <button onclick="genererExperience()" style="padding: 8px; cursor: pointer;">
+                Générer le gain d'XP
+            </button>
+
+            <pre id="resultatExperience" style="min-height: 230px; padding: 10px; background: #f9f9f9; border: 1px solid #ccc; border-radius: 5px; white-space: pre-line;">
+            </pre>
+        </div>
+
+        <script>
+            const textsExperience = {
+                noValue: "Merci d'inscrire un jet de Chance, le niveau du joueur et le nombre de réussites",
+            }
+
+            const resultatExperience = document.getElementById("resultatExperience");
+            let jetExperience;
+            let niveauExperience;
+            let reussitesExperience;
+
+            function genererExperience()
+            {
+                jetExperience = Number(document.getElementById("jetExperience").value);
+                niveauExperience = Number(document.getElementById("niveauExperience").value);
+                reussitesExperience = Number(document.getElementById("reussitesExperience").value);
+                resultatExperience.textContent = "";
+
+                if (!jetExperience || !niveauExperience || !reussitesExperience)
+                    return resultatExperience.textContent = textsExperience.noValue;
+
+                resultatExperience.textContent = "\nGain de participation :\n" + "10xp" + "\n" +
+                                                 "\nGain de persévérance :\n" + (niveauExperience * 5) + "xp" + "\n" +
+                                                 "\nGain de l'aide des Dieux :\n" + jetExperience + "xp" + "\n" +
+                                                 "\nGain de réussites critiques et d'actions déterminantes:\n" + (reussitesExperience * 5) + "xp" + "\n" +
+                                                 "\nTOTAL :\n" + (10 + (niveauExperience * 5) + jetExperience + (reussitesExperience * 5)) + "xp";
+            }
+        </script>
+    </div>
+</body>
