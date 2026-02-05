@@ -91,66 +91,261 @@
                     label: "Consommables",
                     functionType : creerGenerique,
                     objets: [
-                        "consommable1",
-                        "consommable2",
-                        "consommable3",
-                        "consommable4",
-                        "consommable5"
+                        "Potion de Force mineur",
+                        "Potion de Constitution mineur",
+                        "Potion de Courage mineur",
+                        "Potion d'Agilité mineur",
+                        "Potion de Dextérité mineur",
+                        "Potion d'Endurance mineur",
+                        "Potion de Perception mineur",
+                        "Potion de Charisme mineur",
+                        "Potion de Réflexion mineur",
+                        "Potion de Restauration mineur",
+                        "Potion Revigorante mineur",
+                        "Potion de Canalisation mineur",
+                        "Poudre de Gueilfor",
+                        "Encens inspirante",
+                        "Aura cristallisé",
+                        "Poison destructeur mineur",
+                        "Poison étourdissant mineur",
+                        "Poison onirique mineur",
+                        "5 Flèches",
+                        "5 Carreaux",
+                        "5 Munitions légère",
+                        "5 Munition lourde",
+                        "Matériel de crochetage",
+                        "Matériel de récolte",
+                        "Matériel d'artisanat",
+                        "Matériel d'aventure",
+                        "Matériel de savoir",
+                        "Bouillon pimentée",
+                        "Bouillon aigre-doux",
+                        "Bouillon caramélisé",
+                        "Bouillon au sels nordique",
+                        "Pâtisserie vivifiante",
+                        "Pâtisserie énergisante",
+                        "Pâtisserie apaisante",
+                        "Rôti coriace",
+                        "Rôti tendre",
+                        "Spécialité côtières",
+                        "Spécialité lacustre",
+                        "Spécialité de rivières"
                     ]
                 },
                 typeArmes: {
                     label: "Armes",
-                    functionType : creerGenerique,
+                    functionType : creerArmes,
                     objets: [
-                        "arme1",
-                        "arme2",
-                        "arme3",
-                        "arme4",
-                        "arme5"
+                        "Petit bouclier",
+                        "Grand bouclier",
+                        "Arme de poing simple",
+                        "Arme de poing massive",
+                        "Dague",
+                        "Epée courte",
+                        "Hache courte",
+                        "Masse courte",
+                        "Fouet",
+                        "Fléau",
+                        "Hallebarde",
+                        "Lance",
+                        "Bâton de guerre",
+                        "Doublet",
+                        "Epée lourde",
+                        "Hache lourde",
+                        "Masse lourde",
+                        "Arc + 10 flèches",
+                        "Arbalète + 10 carreaux",
+                        "Lance pierre + 10 pierres",
+                        "Javelot x 5",
+                        "Lame de jet x 5",
+                        "Masse de jet x 5",
+                        "Arme de tir à détonation légère + 10 munitions légères",
+                        "Arme de tir à détonation lourde + 10 munitions lourdes"
+                    ],
+                    affixes: [
+                        "Lorsque cette arme touche une zone sensible au type de dégâts, elle fait 200% de dégâts supplémentaire au lieu de 100%.",
+                        "Lorsque cette arme touche une zone sensible au type de dégâts, elle met À Terre son adversaire.",
+                        "Lorsque cette arme touche une zone sensible au type de dégâts, le tour n'est pas automatiquement terminé pour le joueur.",
+                        "Lorsque cette arme touche une zone sensible au type de dégâts, gagnez un bonus de +0.5 sur votre prochaine action.",
+                        "Lorsque une attaque avec cette arme est réalisé avec un jet affichant une réussite critique, regagnez 10 Points d'Energie.",
+                        "Lorsque une attaque avec cette arme est réalisé avec un jet affichant une réussite critique, gagnez un bonus de +2 sur votre prochaine action.",
+                        "Lorsque une attaque avec cette arme est réalisé avec un jet affichant une réussite critique, regagnez 20 Points de Vie.",
+                        "Lorsque cette arme inflige des dégât, elle inflige un effet de Blessure 2 jusqu'à la fin du combat.",
+                        "Lorsque cette arme inflige des dégât, elle inflige un effet Déséquilibré pour un tour.",
+                        "Lorsque vous combattez un ennemi d'une taille égal ou inferieur à celle d'un homme avec cette arme, gagnez +3 sur les dégâts.",
+                        "Lorsque vous combattez un ennemi d'une taille supérieur à celle d'un homme avec cette arme, gagnez +3 sur les dégâts.",
+                        "Les jet d'attaque de cette arme peuvent être réalisé avec la Force ou la Dextérité, selon le choix du joueur.",
+                        "Les jet d'attaque de cette arme gagnent un bonus de +1.5.",
+                        "Les jet de parade ou d'esquive tant que cet arme est équipé gagnent +1.5.",
+                        "Vos adversaires subisse un malus de -1 lorsqu'ils tentent de parer ou d'esquiver cette arme.",
+                        "Cette arme confère un Bonus à une statistique de +0,5 lorsqu'elle est utilisé. ( Jet de 1D10 afin de savoir quel Statistique comme pour les armures. )",
+                        "Cette arme confère un Bonus à une Connaissance de +1 tant qu'elle est considéré comme équipé. ( Jet de 1D20 afin de savoir quel Connaissance. Relancez le dé si il affiche 19 ou 20. )",
+                        "Cette arme inflige ses dégât sous forme d'effet de Blessure égal à la moitié des dégât habituel.",
+                        "Lorsque vous vous entrainez au maniement de cette arme ( Classe ou Type ), gagnez +3 sur le jet de dé.",
+                        "En combat, tant que vous avez cette arme d'équipé, vous pouvez a chaque tour relancer un jet de Courage pour changer votre ordre de jeu personnel au tour suivant."
                     ]
                 },
                 typeArmures: {
                     label: "Armures",
-                    functionType : creerGenerique,
+                    functionType : creerArmures,
                     objets: [
-                        "armure1",
-                        "armure2",
-                        "armure3",
-                        "armure4",
-                        "armure5"
+                        "Casque",
+                        "Épaulières",
+                        "Gantelets",
+                        "Plastron",
+                        "Braconnières",
+                        "Jambières",
+                        "Bottes"
+                    ],
+                    bonus: [
+                        "Force",
+                        "Constitution",
+                        "Courage",
+                        "Agilité",
+                        "Dextérité",
+                        "Endurance",
+                        "Perception",
+                        "Charisme",
+                        "Réflexion"
                     ]
                 },
                 typeAccessoires: {
                     label: "Accessoires",
                     functionType : creerGenerique,
                     objets: [
-                        "accessoire1",
-                        "accessoire2",
-                        "accessoire3",
-                        "accessoire4",
-                        "accessoire5"
+                        "Une tente",
+                        "Une torche",
+                        "Une boussole",
+                        "Une carte",
+                        "Un briquet à amadou",
+                        "Une broche",
+                        "Un manuelle de la faune basique",
+                        "Un grappin ( seul )",
+                        "Une corde ( environ 20 mètres )",
+                        "Un couteau",
+                        "Ceinture de rangements",
+                        "Manteau à rangements",
+                        "Amulette Précieuse",
+                        "Amulette Mémorable",
+                        "Amulette Ornée",
+                        "Gants de Botaniste",
+                        "Casque de Mineur",
+                        "Cape de Chasseur",
+                        "Bottes de Pêcheur",
+                        "Carquois",
+                        "Manuel d'Embuscade",
+                        "Manuel de Menuiserie",
+                        "Manuel d'Adoration",
+                        "Manuel de Dévotion",
+                        "Manuel d'Artisanat"
                     ]
                 },
                 typeRecettes: {
                     label: "Recettes",
                     functionType : creerGenerique,
                     objets: [
-                        "recette1",
-                        "recette2",
-                        "recette3",
-                        "recette4",
-                        "recette5"
+                        "Recette de Bouillon pimentée",
+                        "Recette de Bouillon caramélisé",
+                        "Recette de Pâtisserie vivifiante",
+                        "Recette de Pâtisserie énergisante",
+                        "Recette de Pâtisserie apaisante",
+                        "Recette de Rôti coriace",
+                        "Recette de Rôti tendre",
+                        "Recette de Spécialité côtières",
+                        "Recette de Spécialité lacustre",
+                        "Recette de Spécialité de rivières",
+                        "Recette de Potion de Restauration mineure",
+                        "Recette de Potion de Restauration moyenne",
+                        "Recette de Potion de Restauration majeure",
+                        "Recette de Potion Revigorante mineure",
+                        "Recette de Potion Revigorante moyenne",
+                        "Recette de Potion Revigorante majeure",
+                        "Recette de Potion de Canalisation mineure",
+                        "Recette de Potion de Canalisation moyenne",
+                        "Recette de Potion de Canalisation majeure",
+                        "Recette de Poudre de Gueilfor",
+                        "Recette d’Encens inspirant",
+                        "Recette d’Aura cristallisée",
+                        "Recette de Poison destructeur mineur",
+                        "Recette de Poison destructeur moyen",
+                        "Recette de Poison destructeur majeur",
+                        "Recette de Poison étourdissant mineur",
+                        "Recette de Poison étourdissant moyen",
+                        "Recette de Poison étourdissant majeur",
+                        "Recette de Poison onirique mineur",
+                        "Recette de Poison onirique moyen",
+                        "Recette de Poison onirique majeur",
+                        "Recette d’Entretien d’arme",
+                        "Recette de Dague",
+                        "Recette d’Épée à une main",
+                        "Recette de Hache à une main",
+                        "Recette de Masse à une main",
+                        "Recette de Fouet à lanière",
+                        "Recette de Fléau d'arme",
+                        "Recette de Bouclier simple",
+                        "Recette de Pavois",
+                        "Recette de Bague de poing",
+                        "Recette de Gantelet d'arme",
+                        "Recette d’Épée à deux mains",
+                        "Recette de Hache à deux mains",
+                        "Recette de Masse à deux mains",
+                        "Recette de Hallebarde",
+                        "Recette de Lance",
+                        "Recette de Bâton de guerre",
+                        "Recette de Doublet",
+                        "Recette d’Arme de tir lourde",
+                        "Recette de Munitions lourdes (x10)",
+                        "Recette d’Arme de tir légère",
+                        "Recette de Munitions légères (x10)",
+                        "Recette d’Arc",
+                        "Recette de Flèches (x10)",
+                        "Recette d’Arbalète",
+                        "Recette de Carreaux (x10)",
+                        "Recette de Lance-pierre",
+                        "Recette de Javelots (x5)",
+                        "Recette de Lames de jet (x5)",
+                        "Recette de Masses de jet (x5)",
+                        "Recette de Casque",
+                        "Recette d’Épaulières",
+                        "Recette de Gantelets",
+                        "Recette de Plastron",
+                        "Recette de Braconnières",
+                        "Recette de Jambières",
+                        "Recette de Bottes",
+                        "Recette de Bonus de Force",
+                        "Recette de Bonus de Constitution",
+                        "Recette de Bonus de Courage",
+                        "Recette de Bonus d’Agilité",
+                        "Recette de Bonus de Dextérité",
+                        "Recette de Bonus d’Endurance",
+                        "Recette de Bonus de Perception",
+                        "Recette de Bonus de Charisme",
+                        "Recette de Bonus de Réflexion",
+                        "Recette de Ceinture de rangements",
+                        "Recette de Manteau à rangements",
+                        "Recette de Gants de Botaniste",
+                        "Recette de Casque de Mineur",
+                        "Recette de Cape de Chasseur",
+                        "Recette de Bottes de Pêcheur",
+                        "Recette de Carquois",
+                        "Recette de Matériel de récolte",
+                        "Recette de Matériel d'artisanat",
+                        "Recette de Matériel d'aventure",
+                        "Recette de Matériel de savoir",
                     ]
                 },
                 typeManuscrits: {
                     label: "Manuscrits",
-                    functionType : creerGenerique,
+                    functionType : creerManuscrits,
                     objets: [
-                        "manuscrit1",
-                        "manuscrit2",
-                        "manuscrit3",
-                        "manuscrit4",
-                        "manuscrit5"
+                        "Cracheur de feu Eldranien",
+                        "Efficacité Eldranienne",
+                        "Statique Divine",
+                        "Confiance Divine",
+                        "Bouclier de glace Ancestrale",
+                        "Guérison Ancestrale",
+                        "Malédiction Démoniaque",
+                        "Réalité faussée Démoniaque"
                     ]
                 }
             }
@@ -174,11 +369,13 @@
             const tableauCheckboxes = [...document.querySelectorAll('#typesTrouvailles input[type="checkbox"]')];
             let jetTrouvailles;
             let niveauTrouvailles;
+            let nombreTrouvailles;
 
             function genererTrouvailles()
             {
                 jetTrouvailles = Number(document.getElementById("jetTrouvailles").value);
                 niveauTrouvailles = Number(document.getElementById("niveauTrouvailles").value);
+                nombreTrouvailles = 0;
                 resultatTrouvailles.textContent = "";
 
                 if (!jetTrouvailles || !niveauTrouvailles || !tableauCheckboxes.some(cb => cb.checked))
@@ -191,7 +388,6 @@
                 randomlySelectedType.functionType();
             }
 
-            let nombreTrouvailles = 0;
 
             function creerGenerique()
             {
@@ -238,6 +434,78 @@
 
                 resultatTrouvailles.textContent += "- " + nombreTrouvailles + "x " + this.objets[Math.floor(Math.random() * this.objets.length)] + "\n";
                 
+            }
+
+            function creerArmes()
+            {
+                const regles = [
+                    { min: 16, seuils: [4, 8, 18] },
+                    { min: 11, seuils: [6, 11, 20] },
+                    { min: 6,  seuils: [8, 16] },
+                    { min: 0,  seuils: [11, 20] }
+                ];
+
+                const seuilsJet = regles.find(r => niveauTrouvailles >= r.min).seuils;
+                seuilsJet.forEach(seuil => {
+                    if (jetTrouvailles >= seuil)
+                        nombreTrouvailles += 1;
+                });
+
+                if (!nombreTrouvailles)
+                    return resultatTrouvailles.textContent = textsTrouvailles.aucuneTrouvailles;
+
+                resultatTrouvailles.textContent += "- " + this.objets[Math.floor(Math.random() * this.objets.length)] + "\n";
+
+                while(nombreTrouvailles > 1)
+                {
+                    resultatTrouvailles.textContent += "Affixe : " + this.affixes[Math.floor(Math.random() * this.objets.length)] + "\n";
+                    nombreTrouvailles += -1;
+                }
+            }
+
+            function creerArmures()
+            {
+                const regles = [
+                    { min: 20, seuils: [2, 5, 9, 13, 17, 20] },
+                    { min: 16, seuils: [4, 7, 11, 16, 20] },
+                    { min: 11, seuils: [6, 9, 14, 20] },
+                    { min: 6,  seuils: [8, 14, 20] },
+                    { min: 0,  seuils: [11, 20] }
+                ];
+
+                const seuilsJet = regles.find(r => niveauTrouvailles >= r.min).seuils;
+                seuilsJet.forEach(seuil => {
+                    if (jetTrouvailles >= seuil)
+                        nombreTrouvailles += 1;
+                });
+
+                if (!nombreTrouvailles)
+                    return resultatTrouvailles.textContent = textsTrouvailles.aucuneTrouvailles;
+
+                resultatTrouvailles.textContent += "- " + this.objets[Math.floor(Math.random() * this.objets.length)] + "\n";
+                resultatTrouvailles.textContent += "Bonus : +" + ((nombreTrouvailles + 4) / 10) + " " + this.bonus[Math.floor(Math.random() * this.objets.length)] + "\n";
+            }
+
+            function creerManuscrits()
+            {
+                const regles = [
+                    { min: 20, seuils: [4, 8, 16] },
+                    { min: 16, seuils: [5, 10, 18] },
+                    { min: 11, seuils: [6, 11, 20] },
+                    { min: 6,  seuils: [8, 16] },
+                    { min: 0,  seuils: [11, 20] }
+                ];
+
+                const seuilsJet = regles.find(r => niveauTrouvailles >= r.min).seuils;
+                seuilsJet.forEach(seuil => {
+                    if (jetTrouvailles >= seuil)
+                        nombreTrouvailles += 1;
+                });
+
+                if (!nombreTrouvailles)
+                    return resultatTrouvailles.textContent = textsTrouvailles.aucuneTrouvailles;
+
+                resultatTrouvailles.textContent += "- " + this.objets[Math.floor(Math.random() * this.objets.length)] + " de puissance " + nombreTrouvailles;
             }
         </script>
 
